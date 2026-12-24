@@ -1,0 +1,15 @@
+# Ollama Modelfile for Qwen4-35B-A3B-LarsAI (UD-Q4_K_XL)
+#
+#   hf download squarelight/Qwen4-35B-A3B-LarsAI \
+#     --include "Qwen4-35B-A3B-LarsAI-UD-Q4_K_XL-*.gguf" --local-dir ./Qwen4-35B-A3B-LarsAI
+#   cp Modelfile ./Qwen4-35B-A3B-LarsAI/ && cd ./Qwen4-35B-A3B-LarsAI
+#   ollama create qwen4-larsai -f Modelfile && ollama run qwen4-larsai
+#
+# For UD-Q6_K, change the quantization name in both the download command and FROM.
+
+FROM ./Qwen4-35B-A3B-LarsAI-UD-Q4_K_XL-*.gguf
+
+PARAMETER num_ctx 16384
+PARAMETER num_predict 4096
+PARAMETER temperature 0.6
+PARAMETER top_p 0.95

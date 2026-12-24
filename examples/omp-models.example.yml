@@ -1,0 +1,78 @@
+# Starter configuration for coding agents (omp ~/.omp/agent/models.yml and OpenAI-compatible clients)
+# serving Qwen4-35B-A3B-LarsAI via oMLX (Apple Silicon) or llama-server (GGUF).
+#
+# Thinking toggle:
+#   The oQ4e-mtp build runs with thinking OFF by default. For GGUF, start llama-server
+#   with `--reasoning off` (already set in scripts/serve_llama.sh).
+#   To switch per request, put `enable_thinking` inside `chat_template_kwargs`;
+#   a top-level `enable_thinking` field is ignored by oMLX, vLLM, and SGLang.
+#
+# Apple Silicon (oMLX) quickstart:
+#   hf download squarelight/Qwen4-35B-A3B-LarsAI-oQ4e-mtp \
+#     --local-dir ~/.omlx/models/Qwen4-35B-A3B-LarsAI-oQ4e-mtp
+#   # Enable `trust_remote_code: true` and `mtp_enabled: true` in ~/.omlx/model_settings.json
+#   omlx serve --model-dir ~/.omlx/models --port 8091
+#   omp --model local/Qwen4-35B-A3B-LarsAI-oQ4e-mtp
+
+providers:
+  local:
+    baseUrl: http://127.0.0.1:8091/v1
+    api: openai-completions
+    apiKey: "local"
+    compat:
+      supportsStore: false
+      supportsDeveloperRole: false
+      maxTokensField: max_tokens
+      # Default (thinking OFF): MUST nest enable_thinking inside chat_template_kwargs
+      extraBody:
+        chat_template_kwargs:
+          enable_thinking: false
+        temperature: 0.6
+        top_p: 0.95
+        top_k: 20
+        presence_penalty: 0.0
+      # When thinking is explicitly turned ON in the agent UI
+      whenThinking:
+        extraBody:
+          chat_template_kwargs:
+            enable_thinking: true
+          thinking_budget: 4096
+          temperature: 0.7
+          top_p: 0.95
+          top_k: 20
+          presence_penalty: 0.0
+    models:
+      - id: Qwen4-35B-A3B-LarsAI-oQ4e-mtp
+        kind: chat
+        name: Qwen4-35B-A3B-LarsAI oQ4e-mtp (Apple Silicon oMLX)
+        contextWindow: 16384
+        maxTokens: 8192
+        cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }
+
+  # Optional: llama-server (GGUF UD-Q6_K / UD-Q4_K_XL on GPU / DGX Spark, port 8080)
+  local-llama:
+    baseUrl: http://127.0.0.1:8080/v1
+    api: openai-completions
+    apiKey: "not-needed"
+    compat:
+      supportsStore: false
+      supportsDeveloperRole: false
+      maxTokensField: max_tokens
+      extraBody:
+        chat_template_kwargs:
+          enable_thinking: false
+        temperature: 0.6
+        top_p: 0.95
+      whenThinking:
+        extraBody:
+          chat_template_kwargs:
+            enable_thinking: true
+          temperature: 0.7
+          top_p: 0.95
+    models:
+      - id: Qwen4-35B-A3B-LarsAI
+        kind: chat
+        name: Qwen4-35B-A3B-LarsAI (llama.cpp GGUF)
+        contextWindow: 16384
+        maxTokens: 8192
+        cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }
