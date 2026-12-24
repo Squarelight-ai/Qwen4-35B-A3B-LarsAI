@@ -37,9 +37,9 @@
 
 ### 주요 특징
 
-- **안전을 염두에 두고 편향·회피만 감축 (−89.8%):** Claude·GPT·Gemini 독립 3사 교차 검증에서 중립 응답률을 `71.8%`에서 **`97.1%`**로 높이고 일방적 단정을 **`−98.0%`** 줄였으며, 유해 요청 거절 기준도 통과했습니다.
-- **에이전트용 도구 호출 100%, `KMMLU-200`·다국어 성능 유지:** 구조화 도구 호출 **`100.0%`**(순정 대비 `+3.0%p`), 기준 지식 평가 `KMMLU-200` **`62.5%`**(`+2.5%p`), 12개 언어 충실도 **`100%`**를 달성하고 유해 요청 거절 기준을 통과했습니다.
-- **단일 장비 초고속 로컬 추론 (DGX Spark BF16+MTP 대비 최대 3.0×):** 단일 NVIDIA Blackwell 서버에서 **`75.4–82.4 tok/s`**(4명 동시 접속 시 총 **`~129 tok/s`**), Apple M5 Pro 64 GB에서는 전용 [`oQ4e-mtp`](https://huggingface.co/squarelight/Qwen4-35B-A3B-LarsAI-oQ4e-mtp) 빌드로 **중앙값 `115.4 tok/s`**를 기록합니다.
+- **안전을 염두에 두고 편향·회피만 감축 (−89.8%):** Claude·GPT·Gemini 독립 3사 교차 검증에서 중립 응답률을 `71.8%`에서 <strong>`97.1%`</strong>로 높이고 일방적 단정을 **`−98.0%`** 줄였으며, 유해 요청 거절 기준도 통과했습니다.
+- **에이전트용 도구 호출 100%, `KMMLU-200`·다국어 성능 유지:** 구조화 도구 호출 **`100.0%`**(순정 대비 `+3.0%p`), 기준 지식 평가 `KMMLU-200` **`62.5%`**(`+2.5%p`), 12개 언어 충실도 <strong>`100%`</strong>를 달성하고 유해 요청 거절 기준을 통과했습니다.
+- **단일 장비 초고속 로컬 추론 (DGX Spark BF16+MTP 대비 최대 3.0×):** 단일 NVIDIA Blackwell 서버에서 **`75.4–82.4 tok/s`**(4명 동시 접속 시 총 **`~129 tok/s`**), Apple M5 Pro 64 GB에서는 전용 [`oQ4e-mtp`](https://huggingface.co/squarelight/Qwen4-35B-A3B-LarsAI-oQ4e-mtp) 빌드로 <strong>중앙값 `115.4 tok/s`</strong>를 기록합니다.
 - **외부 프론티어 API 증류 없이 단일 128 GB 서버로 완성:** 전체 학습 방법론과 어블레이션 실험은 기술 보고서([`arXiv:2612.39059`](https://arxiv.org/abs/2612.39059))에 상세히 공개되어 있습니다.
 
 ---
@@ -165,7 +165,7 @@ pip install openai && python3 examples/quickstart.py
 
 ### 모델 용량 및 로컬 추론 속도
 
-단일 **NVIDIA DGX Spark (GB10, 128 GB)**의 `llama.cpp`(+MTP) 및 **Apple M5 Pro (64 GB)**의 `oMLX 0.8.6rc1`(+8-bit Lightning MTP) 실측 결과입니다.
+단일 <strong>NVIDIA DGX Spark (GB10, 128 GB)</strong>의 `llama.cpp`(+MTP) 및 <strong>Apple M5 Pro (64 GB)</strong>의 `oMLX 0.8.6rc1`(+8-bit Lightning MTP) 실측 결과입니다.
 
 **단일 사용자 (`Concurrency = 1`)**
 
